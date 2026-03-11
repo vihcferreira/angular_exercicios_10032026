@@ -1,0 +1,6 @@
+<div [ngClass]="{'indisponível': !disponivel()}">
+  <h3>{{ nome() }}</h3>
+  <p>Preço: {{ preco() | currency:'BRL'}}</p>
+  <p>Status: <strong> {{ disponivel() ? 'Em estoque' : 'Indisponivel' }}</strong></p>
+  <button (click)="comprar()" [disabled]="!disponivel()">Comprar</button>
+</div>

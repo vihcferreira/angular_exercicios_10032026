@@ -1,0 +1,37 @@
+<div class="formulario-container">
+  <h3>Cadastro de Produto</h3>
+  
+  <p class="msg-cadastro">
+    @if (nomeProduto) {
+      Você está cadastrando: <strong>{{ nomeProduto }}</strong>
+    } @else {
+      Aguardando nome do produto...
+    }
+  </p>
+
+  <div class="input-group">
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" [(ngModel)]="nomeProduto" placeholder="Ex: Cadeira Gamer">
+  </div>
+
+  <div class="input-group">
+    <label for="preco" [class.caro]="precoProduto > 500">Preço:</label>
+    <input type="number" id="preco" [(ngModel)]="precoProduto">
+  </div>
+
+  <button (click)="salvar()" [disabled]="!nomeProduto">Salvar</button>
+</div>
+
+<div class="lista-produtos">
+  <h4>Produtos Cadastrados</h4>
+  <ul>
+    @for (p of produtos; track p.nome) {
+      <li>
+        <span>{{ p.nome }}</span>
+        <strong [class.caro]="p.preco > 500">{{ p.preco | currency:'BRL' }}</strong>
+      </li>
+    } @empty {
+      <li>Nenhum produto cadastrado.</li>
+    }
+  </ul>
+</div>
